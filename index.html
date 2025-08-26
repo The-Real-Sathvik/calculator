@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+
+  <div>
+      <h1>Calculator</h1>
+      
+      <div>
+          <div>
+              <label for="a">a</label>
+              <input type="number" id="a" placeholder="Enter first number">
+          </div>
+          <div>
+              <label for="b">b</label>
+              <input type="number" id="b" placeholder="Enter second number">
+          </div>
+            <div>
+              <label for="result">Result</label>
+              <input type="text" id="result" readonly>
+          </div>
+      </div>
+
+      <div>
+          <button class="op-btn">+</button>
+          <button class="op-btn">-</button>
+          <button class="op-btn">*</button>
+          <button class="op-btn">/</button>
+          <button class="op-btn">%</button>
+      </div>
+  </div>
+
+  <script>
+    const numA = document.getElementById('a');
+    const numB = document.getElementById('b');
+    const resultField = document.getElementById('result');
+    const operationButtons = document.querySelectorAll('.op-btn');
+
+    operationButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const operator = button.textContent;
+        calculate(operator);
+      });
+    });
+
+    function calculate(operator) {
+      const a = parseFloat(numA.value);
+      const b = parseFloat(numB.value);
+
+      if (isNaN(a) || isNaN(b)) {
+        resultField.value = 'Error: Invalid input';
+        return;
+      }
+      
+      let calculationResult;
+
+      switch (operator) {
+        case '+':
+            calculationResult = a + b;
+            break;
+        case '-':
+            calculationResult = a - b;
+            break;
+        case '*':
+            calculationResult = a * b;
+            break;
+        case '/':
+            if (b === 0) {
+                resultField.value = "Error: Can't divide by 0";
+                return;
+            }
+            calculationResult = a / b;
+            break;
+        case '%':
+            calculationResult = a % b;
+            break;
+        default:
+            resultField.value = 'Error: Unknown operator';
+            return;
+      }
+      resultField.value = calculationResult;
+    }
+  </script>
+
+</body>
+</html>
